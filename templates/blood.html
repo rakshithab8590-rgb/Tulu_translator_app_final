@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blood Donation - TuluConnect</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: white;
+    }
+
+    .navbar{
+      background: rgba(0,0,0,0.4);
+      padding: 15px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .navbar a{
+      color:white;
+      text-decoration:none;
+      margin-left:15px;
+      font-weight:600;
+    }
+
+    .navbar a:hover{
+      color:#b57cff;
+    }
+
+    .container{
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .title{
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .subtitle{
+      color:#cfcfcf;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.06);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      margin-bottom: 25px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    input, select{
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(0,0,0,0.25);
+      color: white;
+      outline:none;
+    }
+
+    input::placeholder{
+      color:#bdbdbd;
+    }
+
+    .btn{
+      margin-top: 15px;
+      padding: 12px 18px;
+      border:none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #7c5fc0, #ff4fa3);
+      color:white;
+      font-size: 15px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      opacity: 0.9;
+    }
+
+    .table{
+      width:100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      overflow:hidden;
+      border-radius: 12px;
+    }
+
+    .table th, .table td{
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      text-align:left;
+      font-size: 14px;
+    }
+
+    .table th{
+      background: rgba(255,255,255,0.08);
+    }
+
+    .badge{
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight:700;
+      background: rgba(181,124,255,0.25);
+      border: 1px solid rgba(181,124,255,0.4);
+      display:inline-block;
+    }
+
+    .danger{
+      background: rgba(255,79,79,0.25);
+      border: 1px solid rgba(255,79,79,0.45);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div style="font-size:20px;font-weight:800;color:#b57cff;">TuluConnect</div>
+    <div>
+      <a href="/">Home</a>
+
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="title">Blood Donation</div>
+    <div class="subtitle">
+      Register as a blood donor and help someone in need.  
+      This page is only a demo (frontend). You can connect it to database later.
+    </div>
+
+    <!-- Register Donor -->
+    <div class="card">
+      <h2 style="margin:0 0 10px;">Register Donor</h2>
+
+      <div class="grid">
+        <input id="name" type="text" placeholder="Full Name">
+        <input id="phone" type="text" placeholder="Phone Number">
+        
+        <select id="group">
+          <option value="">Select Blood Group</option>
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>O+</option>
+          <option>O-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+        </select>
+
+        <input id="place" type="text" placeholder="City / Place">
+      </div>
+
+      <button class="btn" onclick="addDonor()">Add Donor</button>
+    </div>
+
+    <!-- Search Donor -->
+    <div class="card">
+      <h2 style="margin:0 0 10px;">Search Donors</h2>
+
+      <div class="grid">
+        <select id="searchGroup" onchange="renderTable()">
+          <option value="">All Blood Groups</option>
+          <option>A+</option>
+          <option>A-</option>
+          <option>B+</option>
+          <option>B-</option>
+          <option>O+</option>
+          <option>O-</option>
+          <option>AB+</option>
+          <option>AB-</option>
+        </select>
+
+        <input id="searchPlace" type="text" placeholder="Search by place (ex: Mangalore)" onkeyup="renderTable()">
+      </div>
+
+      <table class="table" id="donorTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Blood Group</th>
+            <th>Place</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="donorBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script>
+    let donors = [
+      {name:"Ashwath", phone:"9876543210", group:"O+", place:"Mangalore", status:"Available"},
+      {name:"Shravya", phone:"9988776655", group:"A+", place:"Udupi", status:"Available"},
+      {name:"Kiran", phone:"9123456780", group:"B-", place:"Karkala", status:"Busy"}
+    ];
+
+    function addDonor(){
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const group = document.getElementById("group").value;
+      const place = document.getElementById("place").value.trim();
+
+      if(!name || !phone || !group || !place){
+        alert("Please fill all fields!");
+        return;
+      }
+
+      donors.push({
+        name, phone, group, place,
+        status: "Available"
+      });
+
+      document.getElementById("name").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("group").value = "";
+      document.getElementById("place").value = "";
+
+      renderTable();
+      alert("Donor added successfully!");
+    }
+
+    function renderTable(){
+      const tbody = document.getElementById("donorBody");
+      tbody.innerHTML = "";
+
+      const groupFilter = document.getElementById("searchGroup").value;
+      const placeFilter = document.getElementById("searchPlace").value.trim().toLowerCase();
+
+      const filtered = donors.filter(d => {
+        const groupOk = groupFilter ? d.group === groupFilter : true;
+        const placeOk = placeFilter ? d.place.toLowerCase().includes(placeFilter) : true;
+        return groupOk && placeOk;
+      });
+
+      if(filtered.length === 0){
+        tbody.innerHTML = `<tr><td colspan="5" style="color:#ccc;">No donors found.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(d => {
+        const statusClass = d.status === "Available" ? "badge" : "badge danger";
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${d.name}</td>
+            <td>${d.phone}</td>
+            <td><b>${d.group}</b></td>
+            <td>${d.place}</td>
+            <td><span class="${statusClass}">${d.status}</span></td>
+          </tr>
+        `;
+      });
+    }
+
+    renderTable();
+  </script>
+
+</body>
+</html>

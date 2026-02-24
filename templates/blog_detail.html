@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{{ blog.title }} - TuluConnect</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+
+      /* ✅ Background Image */
+      background-image: url("{{ url_for('static', filename='img/tulunadu.jpg') }}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* ✅ Dark overlay for readability */
+    .overlay {
+      min-height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px 15px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .meta {
+      font-size: 14px;
+      color: gray;
+      margin-bottom: 20px;
+    }
+
+    .content {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 16px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .back-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay">
+    <div class="container">
+      <h1>{{ blog.title }}</h1>
+      <div class="meta">{{ blog.date }} | {{ blog.place }}</div>
+
+      <div class="content">
+        {{ blog.content }}
+      </div>
+
+      <a class="back-btn" href="/blogs">⬅ Back to Blogs</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TuluConnect - Bridge Languages, Connect Cultures</title>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --light: #f1f5f9;
+            --white: #ffffff;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            width: fit-content;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        #authButtons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-name {
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .logout-btn:hover {
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--gray);
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 1rem;
+}
+
+.dropbtn:hover {
+    color: var(--primary);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: var(--white);
+    min-width: 200px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    padding: 0.5rem;
+    z-index: 2000;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+.dropdown-content a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
+    color: var(--dark);
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dropdown-content a:hover {
+    background: var(--light);
+    color: var(--primary);
+}
+
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            top: -300px;
+            right: -300px;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+         @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(50px, 50px) rotate(180deg);
+            }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+       .feature-card {
+    background: linear-gradient(135deg, #6644c4 0%, #815353 100%) !important;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(54, 10, 48, 0.08) ;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(124, 95, 192, 0.15);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+        }
+
+        .feature-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: var(--white);
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 5rem 2rem;
+            background: var(--light);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.15);
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Auth Pages */
+        .auth-page {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            margin-top: 80px;
+        }
+
+        .auth-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 100%;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .auth-card h2 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 2.2rem;
+        }
+
+        .auth-subtitle {
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            background: #fee2e2;
+            border: 2px solid #fca5a5;
+            color: #dc2626;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .success {
+            background: #d1fae5;
+            border: 2px solid #6ee7b7;
+            color: #059669;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Translator Page */
+        .translator-section {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        .translator-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .translator-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .translator-header h1 {
+            color: var(--dark);
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .translator-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        .translator-controls select {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .translation-output {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 1.5rem;
+            min-height: 140px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .translation-history {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 15px;
+        }
+
+        .history-item {
+            background: var(--white);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .history-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .method-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .confidence-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(139, 92, 246, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats Dashboard */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .stat-content h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Dark mode */
+        body.dark {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .dark .hero {
+            background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+        }
+
+        .dark header {
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .dark .feature-card,
+        .dark .auth-card,
+        .dark .translator-card {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        .dark .feature-card p,
+        .dark .auth-subtitle,
+        .dark .form-footer,
+        .dark .translator-header p {
+            color: #cbd5e1 !important;
+        }
+
+        .dark input,
+        .dark textarea,
+        .dark select {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-color: #475569;
+        }
+
+        .dark .translation-output {
+            background: #1e293b;
+            border-color: #8b5cf6;
+        }
+
+        .dark .stat-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+
+        .dark .dropdown-content {
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+
+        .dark .dropdown-content a {
+            color: #e2e8f0;
+        }
+
+        .dark .dropdown-content a:hover {
+            background: #0f172a;
+            color: #c4b5fd;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <header>
+       
+        <div class="header-content">
+            <div class="logo" onclick="showHome()">
+               <img src="{{ url_for('static', filename='img/logo.png') }}"
+     style="width:80px; height:70px; object-fit:contain;" />
+
+                <span>TuluTour</span>
+            </div>
+
+            <nav>
+                <a onclick="showHome()">
+                    <i data-lucide="home"></i> Home
+                </a>
+
+                <a onclick="scrollToFeatures()">
+                    <i data-lucide="zap"></i> Features
+                </a>
+
+                <a onclick="scrollToAbout()">
+                    <i data-lucide="info"></i> About
+                </a>
+
+                <a onclick="goToBlogs()">
+                    <i data-lucide="book-open"></i> Blogs
+                </a>
+
+                <!-- ✅ Other dropdown -->
+                <div class="dropdown">
+    <button class="dropbtn" type="button" id="otherDropdownBtn">
+        <i data-lucide="menu"></i> Other
+        <i data-lucide="chevron-down"></i>
+    </button>
+
+    <div class="dropdown-content" id="otherDropdownMenu">
+        <a onclick="goToMap()">
+            <i data-lucide="map"></i> Map
+        </a>
+        <a onclick="goToBlood()">
+            <i data-lucide="droplet"></i> Blood Donation
+        </a>
+    </div>
+</div>
+
+
+                <div id="authButtons">
+                    <button class="nav-btn" onclick="showLogin()">
+                        <i data-lucide="log-in"></i> Sign In
+                    </button>
+                    <button class="nav-btn" onclick="showRegister()">
+                        <i data-lucide="user-plus"></i> Sign Up
+                    </button>
+                </div>
+
+                <div id="userMenu" class="user-menu hidden">
+                    <span class="user-name">
+                        <i data-lucide="user"></i>
+                        <span id="navUsername"></span>
+                    </span>
+
+                    <button class="nav-btn" onclick="showTranslator()">
+                        <i data-lucide="languages"></i> Translator
+                    </button>
+
+                    <button class="nav-btn logout-btn" onclick="logout()">
+                        <i data-lucide="log-out"></i> Logout
+                    </button>
+
+                    <button id="themeToggle" class="nav-btn" style="background:#c7d2e4;" onclick="toggleTheme()">
+                        <i data-lucide="moon"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="homePage">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Bridge Languages, Connect Cultures</h1>
+                <h2>ಭಾಷೆಲೆನ್ ಸೇತುವೆ ಮಲ್ಪುಲೆ, ಸಂಸ್ಕೃತಿಲೆನ್ ಸಂಪರ್ಕ ಮಲ್ಪುಲೆ</h2>
+                <p>
+                    Discover the beauty of Tulu language with our intelligent translation platform. Preserve heritage,
+                    enable communication, and celebrate linguistic diversity in the digital age.
+                    
+                </p>
+
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="getStarted()">
+                        <i data-lucide="sparkles"></i> Get Started Free
+                    </button>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="featuresSection">
+            <div class="features-container">
+                <h2 class="section-title">Why Choose TuluConnect?</h2>
+                <p class="section-subtitle">Powerful features designed for seamless translation</p>
+
+                <div class="features-grid">
+                    
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="database"></i></div>
+                        <h3>Rich Database</h3>
+                        <p>Access a comprehensive collection of words, phrases, and expressions across multiple cultural categories.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="zap"></i></div>
+                        <h3>Instant Results</h3>
+                        <p>Get translations in milliseconds with our optimized search algorithm and intelligent matching system.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="target"></i></div>
+                        <h3>Context Aware</h3>
+                        <p>Translations organized by categories like temple, greetings, conversation, and everyday communication.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="lock"></i></div>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is protected with secure authentication and session management protocols.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon"><i data-lucide="smile"></i></div>
+                        <h3>User Friendly</h3>
+                        <p>Clean, intuitive interface designed for users of all technical levels and age groups.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="aboutSection">
+            <div class="about-content">
+                <h2>About TuluConnect</h2>
+                <p>
+                    TuluConnect is more than just a translation tool it's a bridge between generations, cultures, and communities.
+                    Tulu, a Dravidian language spoken by millions in Karnataka and Kerala, deserves to be preserved and celebrated.
+                </p>
+                <p>
+                    Our mission is to make Tulu accessible to everyone, whether you're learning the language,
+                    reconnecting with your roots, or communicating with Tulu-speaking communities.
+                </p>
+                <p>Join thousands of users who are keeping the Tulu language alive and thriving in the digital age.</p>
+                
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 id="statUsers">1000+</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="statTranslations">500+</h3>
+                    <p>Phrases Translated</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="statCategories">15+</h3>
+                    <p>Categories</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99.9%</h3>
+                    <p>Uptime</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="registerPage" class="auth-page hidden">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Join TuluConnect and start translating</p>
+
+            <div id="registerError" class="error hidden">
+                <i data-lucide="alert-circle"></i>
+                <span></span>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="regUsername" required minlength="3" placeholder="Choose a username" />
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required placeholder="your@email.com" />
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Create a strong password" />
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i data-lucide="user-plus"></i> Sign Up
+                </button>
+            </form>
+
+            <div class="form-footer">
+                Already have an account? <a href="#" onclick="showLogin()">Sign in here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="auth-page hidden">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to continue translating</p>
+
+            <div id="loginError" class="error hidden">
+                <i data-lucide="alert-circle"></i>
+                <span></span>
+            </div>
+
+            <div id="loginSuccess" class="success hidden">
+                <i data-lucide="check-circle"></i>
+                <span></span>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" required placeholder="Enter your username" />
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password" />
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i data-lucide="log-in"></i> Sign In
+                </button>
+            </form>
+
+            <div class="form-footer">
+                Don't have an account? <a href="#" onclick="showRegister()">Sign up here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Translator Page -->
+    <div id="translatorPage" class="hidden">
+        <section class="translator-section">
+            <div class="translator-card">
+                <div class="translator-header">
+                    <h1>English -> Tulu Translator</h1>
+                    <p style="color: #666;">Powered by TuluConnect Neural & Lookup Model</p>
+                </div>
+
+                <!-- Stats Dashboard -->
+                <div class="stats-dashboard">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="users"></i></div>
+                        <div class="stat-content">
+                            <h3 id="liveUserCount">0</h3>
+                            <p>Active Users</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="message-square"></i></div>
+                        <div class="stat-content">
+                            <h3 id="totalTranslations">0</h3>
+                            <p>Translations</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon"><i data-lucide="database"></i></div>
+                        <div class="stat-content">
+                            <h3 id="vocabularySize">0</h3>
+                            <p>Vocabulary</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="translator-controls">
+                    <select id="methodSelect">
+                        <option value="simple">Simple Lookup</option>
+                        <option value="model">Neural Model</option>
+                    </select>
+
+                    <button onclick="getSuggestions()" class="nav-btn">
+                        <i data-lucide="search"></i> Search
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <label>Enter text to translate</label>
+                    <textarea id="inputText" placeholder="Type your text here..."></textarea>
+                </div>
+
+                <div id="suggestions" style="margin-bottom: 1rem;"></div>
+
+                <button class="submit-btn" onclick="doTranslate()" id="translateBtn">
+                    <i data-lucide="languages"></i> Translate
+                </button>
+
+                <div id="translationOutput" class="translation-output hidden"></div>
+
+                <!-- Translation History -->
+                <div class="translation-history">
+                    <h3 style="margin-bottom: 1rem;">
+                        <i data-lucide="history"></i> Recent Translations
+                    </h3>
+                    <div id="historyContainer">
+                        <p style="color: var(--gray); text-align: center;">No translation history yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 TuluConnect. Preserving Language, Connecting Hearts.</p>
+        <p style="color: var(--secondary);">
+            <i data-lucide="heart"></i> Made with love for the Tulu community
+        </p>
+    </footer>
+
+    <script>
+        let currentUser = null;
+        const API_BASE = 'http://127.0.0.1:5000';
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        async function init() {
+            checkAuth();
+            loadTheme();
+            await loadStats();
+            setInterval(loadStats, 30000);
+        }
+
+        function checkAuth() {
+            const token = localStorage.getItem('userToken');
+            const username = localStorage.getItem('username');
+
+            if (token && username) {
+                currentUser = { token, username };
+                updateNavForLoggedIn(username);
+                verifySession();
+            } else {
+                updateNavForLoggedOut();
+                showHome();
+            }
+        }
+
+        async function verifySession() {
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`, {
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    localStorage.removeItem('userToken');
+                    localStorage.removeItem('username');
+                    currentUser = null;
+                    updateNavForLoggedOut();
+                }
+            } catch (error) {
+                console.error('Session verification failed:', error);
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/api/stats`, {
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    updateStats(data);
+                }
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        }
+
+        function updateStats(data) {
+            if (data.user_count) {
+                document.getElementById('statUsers').textContent = `${data.user_count}+`;
+                document.getElementById('liveUserCount').textContent = data.user_count;
+            }
+
+            if (data.translation_count) {
+                document.getElementById('statTranslations').textContent = `${data.translation_count}+`;
+                document.getElementById('totalTranslations').textContent = data.translation_count;
+            }
+
+            if (data.vocab_size) {
+                document.getElementById('vocabularySize').textContent = data.vocab_size;
+                document.getElementById('statCategories').textContent = '15+';
+            }
+        }
+
+        // Navigation functions
+        function showHome() {
+            hideAllPages();
+            document.getElementById('homePage').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showRegister() {
+            hideAllPages();
+            document.getElementById('registerPage').classList.remove('hidden');
+            clearFormErrors();
+        }
+
+        function showLogin() {
+            hideAllPages();
+            document.getElementById('loginPage').classList.remove('hidden');
+            clearFormErrors();
+        }
+
+        function showTranslator() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+
+            hideAllPages();
+            document.getElementById('translatorPage').classList.remove('hidden');
+            loadTranslationHistory();
+            window.scrollTo(0, 0);
+        }
+
+        function getStarted() {
+            if (currentUser) {
+                showTranslator();
+            } else {
+                showRegister();
+            }
+        }
+function goToBlogs() {
+    window.location.href = "/blogs";
+}
+// Dropdown click open/close (Other menu)
+const otherDropdownBtn = document.getElementById("otherDropdownBtn");
+const otherDropdownMenu = document.getElementById("otherDropdownMenu");
+
+otherDropdownBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    otherDropdownMenu.classList.toggle("show");
+});
+
+// Close dropdown when clicking outside
+document.addEventListener("click", function () {
+    otherDropdownMenu.classList.remove("show");
+});
+
+// Prevent closing when clicking inside dropdown
+otherDropdownMenu.addEventListener("click", function (e) {
+    e.stopPropagation();
+});
+
+
+        // Map (login required)
+        function goToMap() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            window.location.href = "/map";
+        }
+
+        // Blood (login required)
+        function goToBlood() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            window.location.href = "/blood";
+        }
+
+        function scrollToFeatures() {
+            document.getElementById('featuresSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToAbout() {
+            document.getElementById('aboutSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideAllPages() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('registerPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('translatorPage').classList.add('hidden');
+        }
+
+        function updateNavForLoggedIn(username) {
+            document.getElementById('authButtons').style.display = 'none';
+            document.getElementById('userMenu').classList.remove('hidden');
+            document.getElementById('navUsername').textContent = username;
+        }
+
+        function updateNavForLoggedOut() {
+            document.getElementById('authButtons').style.display = 'flex';
+            document.getElementById('userMenu').classList.add('hidden');
+            document.getElementById('navUsername').textContent = '';
+        }
+
+        // Registration
+        document.getElementById('registerForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+
+            const errorDiv = document.getElementById('registerError');
+            const errorSpan = errorDiv.querySelector('span');
+
+            errorDiv.classList.add('hidden');
+
+            if (!username || !email || !password) {
+                errorSpan.textContent = 'All fields are required';
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            const submitBtn = document.querySelector('#registerForm .submit-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="loading-spinner"></div>';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password }),
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('userToken', 'authenticated');
+                    localStorage.setItem('username', username);
+                    currentUser = { username };
+                    updateNavForLoggedIn(username);
+
+                    const successDiv = document.getElementById('loginSuccess');
+                    const successSpan = successDiv.querySelector('span');
+                    successSpan.textContent = 'Registration successful!';
+                    successDiv.classList.remove('hidden');
+
+                    setTimeout(() => {
+                        showTranslator();
+                    }, 1200);
+                } else {
+                    errorSpan.textContent = data.error || 'Registration failed';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorSpan.textContent = 'Network error. Please try again.';
+                errorDiv.classList.remove('hidden');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const errorDiv = document.getElementById('loginError');
+            const errorSpan = errorDiv.querySelector('span');
+            errorDiv.classList.add('hidden');
+
+            const submitBtn = document.querySelector('#loginForm .submit-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<div class="loading-spinner"></div>';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('userToken', 'authenticated');
+                    localStorage.setItem('username', username);
+                    currentUser = { username };
+                    updateNavForLoggedIn(username);
+                    showTranslator();
+                } else {
+                    errorSpan.textContent = data.error || 'Invalid credentials';
+                    errorDiv.classList.remove('hidden');
+                }
+            } catch (error) {
+                errorSpan.textContent = 'Network error. Please try again.';
+                errorDiv.classList.remove('hidden');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Logout
+        async function logout() {
+            try {
+                await fetch(`${API_BASE}/api/logout`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('username');
+            currentUser = null;
+            updateNavForLoggedOut();
+            showHome();
+
+            document.getElementById('inputText').value = '';
+            document.getElementById('translationOutput').classList.add('hidden');
+            document.getElementById('suggestions').innerHTML = '';
+        }
+
+        // Translation
+        async function doTranslate() {
+            const inputText = document.getElementById("inputText").value.trim();
+            const method = document.getElementById("methodSelect").value;
+            const outputDiv = document.getElementById("translationOutput");
+            const translateBtn = document.getElementById("translateBtn");
+
+            if (!inputText) {
+                outputDiv.innerHTML = `<p style='color:var(--error);'>
+                    <i data-lucide="alert-circle"></i> Please enter text.
+                </p>`;
+                outputDiv.classList.remove("hidden");
+                lucide.createIcons();
+                return;
+            }
+
+            const originalText = translateBtn.innerHTML;
+            translateBtn.innerHTML = '<div class="loading-spinner"></div> Translating...';
+            translateBtn.disabled = true;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/translate`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: inputText, method }),
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        showLogin();
+                        return;
+                    }
+                    throw new Error(data.error || 'Translation failed');
+                }
+
+                outputDiv.innerHTML = `
+                    <div style="margin-bottom: 1rem;">
+                        <strong><i data-lucide="message-square"></i> Original:</strong>
+                        <p>${inputText}</p>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong><i data-lucide="languages"></i> Translation:</strong>
+                        <p style="font-size:1.4em; color:var(--primary); font-weight:600;">${data.translation}</p>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span class="method-badge">${data.method}</span>
+                            <span class="confidence-badge">${data.confidence}</span>
+                        </div>
+                        <div>
+                            <button onclick="copyToClipboard('${String(data.translation).replace(/'/g, "\\'")}')" class="nav-btn" style="padding:0.5rem 1rem; font-size:0.9rem;">
+                                <i data-lucide="copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                outputDiv.classList.remove("hidden");
+                lucide.createIcons();
+
+                loadTranslationHistory();
+                loadStats();
+            } catch (err) {
+                outputDiv.innerHTML = `
+                    <p style='color:var(--error);'>
+                        <i data-lucide="alert-triangle"></i> Error: ${err.message}
+                    </p>
+                `;
+                outputDiv.classList.remove("hidden");
+                lucide.createIcons();
+            } finally {
+                translateBtn.innerHTML = originalText;
+                translateBtn.disabled = false;
+                lucide.createIcons();
+            }
+        }
+
+        // Search suggestions
+        async function getSuggestions() {
+            const query = document.getElementById('inputText').value.trim();
+            const suggestionsDiv = document.getElementById('suggestions');
+
+            if (!query) {
+                suggestionsDiv.innerHTML = '';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(query)}`, {
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+
+                    if (data.suggestions && data.suggestions.length > 0) {
+                        suggestionsDiv.innerHTML = `
+                            <div style="background: var(--light); padding: 1rem; border-radius: 10px;">
+                                <p style="font-weight: 600; margin-bottom: 0.5rem; color: var(--primary);">
+                                    <i data-lucide="search"></i> Suggestions:
+                                </p>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                    ${data.suggestions.map(s => `
+                                        <button onclick="setSuggestion('${String(s).replace(/'/g, "\\'")}')" 
+                                                style="background: var(--white); border: 1px solid var(--primary); 
+                                                       color: var(--primary); padding: 0.3rem 0.8rem; 
+                                                       border-radius: 20px; font-size: 0.9rem; cursor: pointer;">
+                                            ${s}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                        lucide.createIcons();
+                    } else {
+                        suggestionsDiv.innerHTML = '';
+                    }
+                }
+            } catch (error) {
+                console.error('Search error:', error);
+            }
+        }
+
+        function setSuggestion(text) {
+            document.getElementById('inputText').value = text;
+            document.getElementById('suggestions').innerHTML = '';
+            doTranslate();
+        }
+
+        // Load translation history
+        async function loadTranslationHistory() {
+            try {
+                const response = await fetch(`${API_BASE}/api/history`, {
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const container = document.getElementById('historyContainer');
+
+                    if (data.history && data.history.length > 0) {
+                        container.innerHTML = data.history.map(item => `
+                            <div class="history-item">
+                                <div style="font-weight: 600; margin-bottom: 0.3rem;">${item.input_text}</div>
+                                <div style="color: var(--primary); margin-bottom: 0.3rem;">${item.output_text}</div>
+                                <div class="history-meta">
+                                    <span class="method-badge">${item.method}</span>
+                                    <span class="confidence-badge">${item.confidence}</span>
+                                    <span>${new Date(item.created_at).toLocaleTimeString()}</span>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        container.innerHTML = '<p style="color: var(--gray); text-align: center;">No translation history yet</p>';
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load history:', error);
+            }
+        }
+
+        // Utility functions
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied to clipboard!', 'success');
+            });
+        }
+
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success)' : 'var(--error)'};
+                color: white;
+                padding: 1rem;
+                border-radius: 10px;
+                z-index: 10000;
+                animation: fadeIn 0.3s ease;
+            `;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.remove();
+            }, 2500);
+        }
+
+        function clearFormErrors() {
+            document.getElementById('registerError').classList.add('hidden');
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('loginSuccess').classList.add('hidden');
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark');
+            const themeToggle = document.getElementById('themeToggle');
+
+            if (body.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+                themeToggle.innerHTML = '<i data-lucide="sun"></i>';
+            } else {
+                localStorage.setItem('theme', 'light');
+                themeToggle.innerHTML = '<i data-lucide="moon"></i>';
+            }
+
+            lucide.createIcons();
+        }
+
+        function loadTheme() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark');
+                document.getElementById('themeToggle').innerHTML = '<i data-lucide="sun"></i>';
+                lucide.createIcons();
+            }
+        }
+
+        // Input events for real-time search
+        document.getElementById('inputText').addEventListener('input', function () {
+            const query = this.value.trim();
+            if (query.length > 2) {
+                getSuggestions();
+            } else {
+                document.getElementById('suggestions').innerHTML = '';
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Initialize
+        init();
+    </script>
+</body>
+
+</html>

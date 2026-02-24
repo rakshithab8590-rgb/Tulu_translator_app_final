@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blogs</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: #ffffff;
+      color: #222;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar{
+      width: 100%;
+      background: white;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    .nav-links{
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a{
+      text-decoration: none;
+      color: #333;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover{
+      color: #7c3aed;
+    }
+
+    /* ===== Blog Section ===== */
+    .blog-section{
+      width: 100%;
+      padding: 40px 60px;
+    }
+
+    .blog-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .blog-card{
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.05);
+      transition: 0.3s ease;
+    }
+
+    .blog-card:hover{
+      transform: translateY(-5px);
+    }
+
+    .blog-image{
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Date Badge */
+    .date-badge{
+      position: absolute;
+      top: 160px;
+      right: 15px;
+      background: #d7c4a7;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+      border: 3px solid white;
+    }
+
+    .date-badge span{
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .blog-content{
+      padding: 18px;
+    }
+
+    .blog-title{
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .read-more{
+      font-size: 13px;
+      color: #555;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .read-more:hover{
+      color: #7c3aed;
+    }
+
+    /* Responsive */
+    @media(max-width: 600px){
+      .navbar{
+        padding: 15px 20px;
+      }
+      .blog-section{
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <div class="navbar">
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="/blogs">Blogs</a></li>
+      <li><a href="#">Others</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <!-- ===== Blog Section ===== -->
+  <div class="blog-section">
+
+    <div class="blog-grid">
+
+      <!-- Blog Card 1 -->
+      <div class="blog-card">
+        <img class="blog-image" src="https://i.ibb.co/NnCS3cjY/korgajja.jpg" alt="blog">
+        <div class="date-badge">
+          09
+          <span>Nov, 2025</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-title">
+            Tulu Language Gains Momentum with New Script Workshop in Nanilitaru
+          </div>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+
+      <!-- Blog Card 2 -->
+      <div class="blog-card">
+        <img class="blog-image" src="https://i.ibb.co/99R3hqtm/yeyyadi.jpg" alt="blog">
+        <div class="date-badge">
+          10
+          <span>Aug, 2025</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-title">
+            Jai Tulunad Celebrates 11th Anniversary Online
+          </div>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+
+      <!-- Blog Card 3 -->
+      <div class="blog-card">
+        <img class="blog-image" src="https://i.ibb.co/sv4Z0yRp/malyala.jpg" alt="blog">
+        <div class="date-badge">
+          27
+          <span>Jul, 2025</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-title">
+            Marapandi Aati Celebration by Jai Tulunad (R) Kasaragod Unit: A Tribute to Tulu Culture
+          </div>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+
+      <!-- Blog Card 4 -->
+      <div class="blog-card">
+        <img class="blog-image" src="https://i.ibb.co/99R3hqtm/yeyyadi.jpg" alt="blog">
+        <div class="date-badge">
+          23
+          <span>Jul, 2025</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-title">
+            Kasrod: Jai Tulunad (R.) Kasrod unit Organises Traditional "Marapandi Aati" Event
+          </div>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+
+      <!-- Blog Card 5 -->
+      <div class="blog-card">
+        <img class="blog-image" src="https://i.ibb.co/NnCS3cjY/korgajja.jpg" alt="blog">
+        <div class="date-badge">
+          23
+          <span>Jun, 2025</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-title">
+            “Bale Tulu Lipi Kalpuga” Online Workshop – 4th Batch by Jai Tulunad (R.) Kudla Unit
+          </div>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+
+      <!-- Blog Card 6 -->
+      <div class="blog-card">
+        <img class="blog-image" src="https://i.ibb.co/sv4Z0yRp/malyala.jpg" alt="blog">
+        <div class="date-badge">
+          23
+          <span>Jul, 2025</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-title">
+            Leleleg is the cultural wing of Jai Tulunad (R.), organisation established on 16th March 2025
+          </div>
+          <a class="read-more" href="#">Read More →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
